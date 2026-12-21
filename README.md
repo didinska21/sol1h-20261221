@@ -23,3 +23,26 @@ nobody beat buy-and-hold. So exposure itself is the main decision:
 - Start at 50% in a defensive four so an opening rally is not missed.
 - 5% no-trade band, hourly 6% stop per position, minimum-trades insurance
   probes late in the window.
+
+## Backtest (kit dev window, 136 hourly bars)
+
+| Window | This bot | Buy-and-hold | Fills | Max DD |
+| --- | ---: | ---: | ---: | ---: |
+| Dev full | -0.76% | -8.65% | 30 | 3.26% |
+| Dev first half | -0.43% | -6.56% | 21 | 3.26% |
+| Dev second half | -0.87% | -2.42% | 15 | 1.12% |
+| Dev first 72h | -0.52% | -6.81% | 21 | 3.26% |
+| Mirrored (rally) full | +7.48% | +8.77% | 40 | 3.38% |
+
+The mirrored window is the same bars price-inverted, a rally-shaped stress
+test: the bot participates (+7.48%) without quite matching a full-tilt hold,
+the accepted trade for staying near cash in down windows. Fees (10 bps),
+slippage (5 bps) and constant-product pool impact are modelled; orders
+decided on bar k fill at bar k+1's open.
+
+## Layout
+
+- `main.ts` — the bot (Node 22, erasable TypeScript, no dependencies).
+- `vendor/makefun-bars.ts` — the kit's bars-replay/v1 protocol shim.
+
+MIT licensed.
